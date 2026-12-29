@@ -2,6 +2,7 @@
 import numpy as np
 from scipy.ndimage import map_coordinates,gaussian_filter,distance_transform_edt
 from PIL import Image
+from eye_projection import eye_weights
 from geometry import *
 def arraycoord(x,y,z):return np.stack(np.broadcast_arrays(x,y,z),-1)
 def sample(a,x,y):
@@ -9,7 +10,7 @@ def sample(a,x,y):
     return np.stack([map_coordinates(a[...,k],q,order=1,mode='nearest') for k in range(3)],-1)
 def colors(cfg):
     return {k:np.array(x,dtype='f') for k,x in cfg['pigment'].items()}
-def photo(path,size,mask=None):
+def photo(path,size,mask=None,exclude_eyes=None):
     with Image.open(path) as im:
         a=np.asarray(im.convert('RGB'),dtype='f')
         alpha=np.asarray(im.getchannel('A')) if 'A' in im.getbands() else None
@@ -19,16 +20,34 @@ def photo(path,size,mask=None):
             valid=np.asarray(mat.convert('L'))>127
     elif alpha is not None and alpha.min()<127:valid=alpha>127
     else:valid=(a.min(2)<222)&(np.ptp(a,axis=2)>9)
-    if np.sum(valid)<30:raise ValueError('No usable pigment in '+str(path))
-    a=a[tuple(distance_transform_edt(~valid,return_indices=True,return_distances=False))]
+    # Fill before filtering. Neither the iris nor its feather can donate pigment.
+    donors=valid
+    if exclude_eyes:
+        weights=eye_weights(valid.shape,exclude_eyes)
+        if alpha is not None:valid=valid & (alpha>127)
+        donors=valid & (weights==255)
+    if np.sum(donors)<30:raise ValueError('No usable pigment in '+str(path))
+    filled=a[tuple(distance_transform_edt(~donors,return_indices=True,return_distances=False))]
+    if exclude_eyes:
+        edge=valid & (weights>0) & (weights<255)
+        t=weights[edge,None]/255.
+        filled[edge]+=t*(a[edge]-filled[edge])
+    a=filled
     a=gaussian_filter(a,[1.91*a.shape[1]/size,1.91*a.shape[1]/size,0])
     return lambda x,y:sample(a,x*a.shape[1]/size,y*a.shape[1]/size)
 def reference(cfg,folder):
     ref={}
+    exclusions=cfg.get('exclude_eyes',{})
+    if not isinstance(exclusions,dict):
+        raise ValueError('Key exclude_eyes by source view')
+    for key,eyes in exclusions.items():
+        if not cfg.get('views',{}).get(key) or not isinstance(eyes,list):
+            raise ValueError('Expected a list of ellipses for an active view: '+key)
     for key,path in cfg.get('views',{}).items():
         if not path:continue
         mask=cfg.get('masks',{}).get(key)
-        ref[key]=photo(folder/path,1024 if key in ('front','rear') else 1344,folder/mask if mask else None)
+        ref[key]=photo(folder/path,1024 if key in ('front','rear') else 1344,
+                       folder/mask if mask else None,exclusions.get(key))
     return ref
 def pigment(s,angle,p,cfg,photos):
     h=p[...,2];x=abs(p[...,1]);c=np.cos(angle);a=abs(angle)
@@ -40,11 +59,12 @@ def pigment(s,angle,p,cfg,photos):
         return interp(t,lookup[key]) if key in lookup else t
     if 'side' in photos:
         side=photos['side'](warp('lateral_x',s),warp('lateral_y',540-h))
-        # Paint out the photographic eye and ear so that they only appear once.
-        de=np.hypot(s-cfg['eye'][0],h-cfg['eye'][2])
+        # Keep the legacy side-view patch only for designs without measured eyes.
+        if not cfg.get('exclude_eyes',{}).get('side'):
+            de=np.hypot(s-cfg['eye'][0],h-cfg['eye'][2])
+            replacement=photos['side'](warp('lateral_x',184+3*np.sin(h*.1)),warp('lateral_y',260+2*np.cos(s*.1)))
+            side=mix(side,replacement,(1-smooth(17,24,de))*(s<186))
         dt=np.hypot(s-cfg['ear'][0],h-cfg['ear'][2])
-        replacement=photos['side'](warp('lateral_x',184+3*np.sin(h*.1)),warp('lateral_y',260+2*np.cos(s*.1)))
-        side=mix(side,replacement,(1-smooth(17,24,de))*(s<186))
         side=mix(side,photos['side'](warp('lateral_x',230+np.sin(h)*2),warp('lateral_y',294+np.sin(s)*3)),1-smooth(8,12,dt))
     else:
         bands=np.sin(s*.076+2.7*np.cos(a*3))+.32*np.sin(s*.175+np.sin(6*a))+.22*np.sin(h)

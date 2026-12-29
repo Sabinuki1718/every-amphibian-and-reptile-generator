@@ -1,6 +1,7 @@
 """Project only the registered skin regions. UV data, normal and moisture maps never use photographed highlights as relief."""
 from meshmath import *
 from PIL import Image,ImageOps
+from eye_projection import eye_weights
 from scipy.interpolate import LinearNDInterpolator
 from scipy.ndimage import map_coordinates,distance_transform_edt,maximum_filter,binary_erosion
 def mix(a,b,f):return a+(b-a)*f[:,None]
@@ -14,11 +15,17 @@ class Source:
           'front':([0,2],[0,-1,0]),'rear':([0,2],[0,1,0])}[self.id]
         with Image.open(parent/ref['image']) as im:
             self.rgba=np.asarray(ImageOps.exif_transpose(im).convert('RGBA'))
-        if ref.get('mask'):
-            with Image.open(parent/ref['mask']) as im:
-                mask=np.asarray(ImageOps.exif_transpose(im).convert('L'))
-                if mask.shape!=self.rgba.shape[:2]:raise ValueError('Mask must match the oriented photo')
-                self.rgba=self.rgba.copy();self.rgba[:,:,3]=np.minimum(self.rgba[:,:,3],mask)
+        if ref.get('mask') or 'exclude_eyes' in ref:
+            self.rgba=self.rgba.copy()
+            alpha=self.rgba[:,:,3]
+            if ref.get('mask'):
+                with Image.open(parent/ref['mask']) as im:
+                    mask=np.asarray(ImageOps.exif_transpose(im).convert('L'))
+                    if mask.shape!=alpha.shape:raise ValueError('Mask must match the oriented photo')
+                    np.minimum(alpha,mask,out=alpha)
+            if 'exclude_eyes' in ref:
+                weights=eye_weights(alpha.shape,ref['exclude_eyes'])
+                np.minimum(alpha,weights,out=alpha)
         anchors=color(ref['anchors'])
         if anchors.ndim!=2 or anchors.shape[1]!=4 or len(anchors)<3:raise ValueError('anchors are [model_u,model_v,image_x,image_y] triples or larger sets')
         self.warp=LinearNDInterpolator(anchors[:,:2],anchors[:,2:],fill_value=-1)
