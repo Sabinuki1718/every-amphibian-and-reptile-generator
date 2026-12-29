@@ -4,6 +4,9 @@
 !/README.md
 !/LICENSE
 !/requirements.txt
+!/examples/
+!/examples/README.md
+!/examples/index.html
 !/tools/
 !/tools/*.py
 !/skills/

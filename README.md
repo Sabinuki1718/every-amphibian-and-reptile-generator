@@ -2,6 +2,8 @@
 
 **種名だけで、両生類・爬虫類の3Dモデルとモーションを作れる Codex スキル集です。** 写真は任意です。同じ個体の写真を提供すると、体形・体色・模様の再現精度が上がります。テキストだけの場合は推定する部分が増え、特定の個体を再現する精度は下がります。
 
+**[3Dモデル作例集を見る →](examples/README.md)**　両生類4種・爬虫類7種を掲載しています。写真提供なしで種名から制作した作例と、提供画像を使った作例を見比べられます。
+
 **配布するのは作り方だけです。** 調査・造形・検証の手順、生成コード、設定例、空のビューアーテンプレートを収録しています。写真、生成した参照画像、完成モデル、保存済みの素体、テクスチャ、リグやモーションのデータ、動画は含みません。
 
 ## Codex への頼み方
@@ -72,6 +74,8 @@ python tools/smoke_test.py work/first --forms frog snake
 - [両生類の設計と写真の対応点](skills/build-frog-3d-from-views/references/build.md)
 - [爬虫類の設計と写真の投影](skills/build-reptile-3d-from-views/references/build.md)
 - [モルフや色違いの追加](skills/build-reptile-3d-from-views/references/variants.md)
+
+作例を更新するときは `examples/index.html` の `catalog` を編集し、`python tools/gallery.py` でGitHub用の一覧を再生成します。`python tools/gallery.py --check` で両方の掲載内容を照合できます。
 
 ## 配布範囲とライセンス
 
