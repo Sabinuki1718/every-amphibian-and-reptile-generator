@@ -1,0 +1,8 @@
+# Python 3.10+ for model generation and checks. Blender runs its own Python.
+numpy>=1.26,<3
+scipy>=1.11,<2
+Pillow>=10
+# Procedural frog meshing and UV mapping
+scikit-image>=0.24,<1
+fast-simplification>=0.1.9,<0.3
+xatlas>=0.0.9,<0.1

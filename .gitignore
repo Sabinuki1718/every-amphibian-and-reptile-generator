@@ -1,0 +1,24 @@
+# Source-only repository. Working files and generated media stay local.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/tools/
+!/tools/*.py
+!/skills/
+!/skills/*/
+!/skills/*/SKILL.md
+!/skills/*/agents/
+!/skills/*/agents/openai.yaml
+!/skills/*/references/
+!/skills/*/references/*.md
+!/skills/build-frog-3d-from-views/references/design.json
+!/skills/build-reptile-3d-from-views/references/lizard.json
+!/skills/build-reptile-3d-from-views/references/turtle.json
+!/skills/build-reptile-3d-from-views/references/snake.json
+!/skills/build-reptile-3d-from-views/references/crocodilian.json
+!/skills/*/scripts/
+!/skills/*/scripts/*.py
+!/skills/*/templates/
+!/skills/*/templates/viewer.html

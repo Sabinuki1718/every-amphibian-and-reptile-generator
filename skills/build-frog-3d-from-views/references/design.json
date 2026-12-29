@@ -1,0 +1,64 @@
+{
+  "label": "斑紋のあるカエル",
+  "scientific": "",
+  "svl_mm": null,
+  "texture": 2048,
+  "body": 1,
+  "head": 1,
+  "height": 1,
+  "leg": 1,
+  "muscle": 1,
+  "disc": 1,
+  "web": 0,
+  "snout": 1,
+  "eye": 1,
+  "iris": [
+    211,
+    162,
+    87
+  ],
+  "pupil": "horizontal",
+  "back": [
+    86,
+    65,
+    58
+  ],
+  "belly": [
+    196,
+    180,
+    157
+  ],
+  "limb": [
+    99,
+    81,
+    70
+  ],
+  "mark": [
+    32,
+    24,
+    20
+  ],
+  "fleck": [
+    221,
+    193,
+    158
+  ],
+  "pad": [
+    172,
+    126,
+    103
+  ],
+  "marking": "mottle",
+  "amount": 0.62,
+  "bands": 0.67,
+  "mottle": 0.73,
+  "wetness": 0.94,
+  "relief": 1,
+  "views": [],
+  "actions": [
+    "Idle",
+    "Walk",
+    "Jump",
+    "Feed"
+  ]
+}

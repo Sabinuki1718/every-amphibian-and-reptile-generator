@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D制作のための生物調査"
+  short_description: "解剖と生態の根拠を造形、関節の動き、検証の手順に落とし込む"
+  default_prompt: "$research-biology-3d で対象種の形態と生態を調査し、出典と3D制作での検証項目を整理してください。"

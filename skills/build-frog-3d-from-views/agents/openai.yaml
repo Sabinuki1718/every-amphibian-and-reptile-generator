@@ -1,0 +1,4 @@
+interface:
+  display_name: "両生類の3Dモデル作成"
+  short_description: "種名だけで両生類を3D化し、写真があれば体形や模様の精度を高める"
+  default_prompt: "$build-frog-3d-from-views で、指定の両生類の形と動きを調査し、3Dモデルを作成・検証してください。写真があれば個体の特徴を反映し、なければ5方向の参照画像を作ってください。"
