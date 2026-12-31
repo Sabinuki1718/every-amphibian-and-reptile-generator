@@ -1,6 +1,6 @@
 # 3Dモデル作例集
 
-**両生類4種・爬虫類8種**　画像または種名を選ぶと、GitHub Pagesの種ごとのページで3Dモデルを回したり、動きを再生したりできます。
+**両生類5種・爬虫類9種**　画像または種名を選ぶと、GitHub Pagesの種ごとのページで3Dモデルを回したり、動きを再生したりできます。
 
 [すべての作例を検索・絞り込み ↗](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/)
 
@@ -31,6 +31,8 @@
 | <a href="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/leopard-gecko/"><img src="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/leopard-gecko/normal.webp" alt="ヒョウモントカゲモドキ（ノーマル）の3Dモデル" width="310"></a> | **[ヒョウモントカゲモドキ ↗](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/leopard-gecko/)**<br>*Eublepharis macularius*<br>爬虫類 · **提供画像あり**<br><br>ノーマルの黄色い体と黒い斑点。マックスノー、スーパーマックスノーにも切り替えられます。 |
 | <a href="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/newt/"><img src="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/newt/poster.webp" alt="アカハライモリの3Dモデル" width="310"></a> | **[アカハライモリ ↗](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/newt/)**<br>*Cynops pyrrhogaster*<br>両生類 · **提供画像で改良**<br><br>提供された4方向の画像をもとに、体形と腹の模様を改良。背と腹の色の境目まで観察できます。 |
 | <a href="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/ishigame/"><img src="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/ishigame/poster.webp" alt="ニホンイシガメの3Dモデル" width="310"></a> | **[ニホンイシガメ ↗](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/ishigame/)**<br>*Mauremys japonica*<br>爬虫類 · **提供画像あり**<br><br>甲羅の後縁のギザギザと、首や脚を引っ込めながら尾を横に折り込む動きを観察できます。 |
+| <a href="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/softshell/"><img src="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/softshell/poster.webp" alt="ニホンスッポンの3Dモデル" width="310"></a> | **[ニホンスッポン ↗](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/softshell/)**<br>*Pelodiscus japonicus*<br>爬虫類 · **提供画像あり**<br><br>「砂に潜る」では四肢で砂をかく様子を、「後方へ噛む」では首を大きく曲げて伸ばす動きを観察できます。 |
+| <a href="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/ryukyu-kajika/"><img src="https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/ryukyu-kajika/poster.webp" alt="リュウキュウカジカガエルの3Dモデル" width="310"></a> | **[リュウキュウカジカガエル ↗](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/models/ryukyu-kajika/)**<br>*Buergeria japonica*<br>両生類 · **提供画像あり**<br><br>横からジャンプを再生すると、折り畳んだ後ろ脚が伸びる瞬間を追えます。捕食時の舌の動きにも注目。 |
 
 ---
 

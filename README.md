@@ -17,7 +17,7 @@ https://github.com/Sabinuki1718/every-amphibian-and-reptile-generator
 
 > GitHub にアクセスしてコードを実行できる Codex 環境でお試しください。設定によってはダウンロードや実行の許可を求められます。実物の調査にはウェブ検索を、写真がない場合の参照図づくりには画像生成を使います。
 
-**[3Dモデル作例集を開く →](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/)**　両生類4種・爬虫類8種。種名から制作したキボシイシガメなどの作例と、提供画像を使った作例を見比べられます。[制作の起点別に見る](examples/README.md)
+**[3Dモデル作例集を開く →](https://sabinuki1718.github.io/every-amphibian-and-reptile-preview/)**　両生類5種・爬虫類9種。種名から制作したキボシイシガメや、提供画像を使ったニホンスッポン、リュウキュウカジカガエルなどを見比べられます。[制作の起点別に見る](examples/README.md)
 
 ### 動きを指定する
 
